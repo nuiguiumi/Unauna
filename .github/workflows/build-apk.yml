@@ -13,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - name: Extract project
-        run: unzip -q ADS-Script-Builder-v0.1.zip
+        run: unzip -q ADS-Script-Builder-v0.5.zip
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
@@ -30,8 +30,10 @@ jobs:
         working-directory: ADS-Script-Builder
         run: |
           mkdir -p /tmp/ads-check
-          javac -encoding UTF-8 -d /tmp/ads-check app/src/main/java/com/example/adsscriptbuilder/LuaBuilder.java tests/GeneratorSmoke.java
+          javac -encoding UTF-8 -d /tmp/ads-check app/src/main/java/com/example/adsscriptbuilder/*.java tests/*.java
           java -cp /tmp/ads-check GeneratorSmoke /tmp/ads-test-lua
+          java -cp /tmp/ads-check SummonSmoke /tmp/ads-test-summon
+          java -cp /tmp/ads-check AdvancedSmoke /tmp/ads-test-advanced
       - name: Build APK
         working-directory: ADS-Script-Builder
         run: gradle --no-daemon --stacktrace :app:assembleDebug
